@@ -4,7 +4,7 @@
 
 [访问 chaojiaoshou.com](https://chaojiaoshou.com/)
 
-首页是一张单屏名片。桌面横向排列个人简介和 221B 门前的双手插袋全身照，手机上将照片放在简介上方。照片下方的缩略图可切换至场记板照。简介下方展示四个内容平台的单色图标，访客可以扫描微信二维码添加好友。
+首页是一张单屏名片。桌面横向排列个人简介和场记板人像，手机上使用竖版照片。简介下方展示四个内容平台的单色图标，访客可以扫描微信二维码添加好友。
 
 ## 版本记录
 
@@ -24,7 +24,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 | --- | --- |
 | 姓名、简介、社媒图标和分享信息 | [index.html](index.html) |
 | 字体、配色、二维码尺寸和手机布局 | [style.css](style.css) |
-| 桌面和手机人像（221B 门前） | [标准图](assets/holmes-221b-full.jpg)、[小图](assets/holmes-221b-full-small.jpg) |
+| 桌面和手机人像（场记板首行「助力中国创作者」） | [横版照片](assets/slate-landscape.jpg)、[竖版照片](assets/slate-portrait.jpg) |
 | 微信联系方式 | [二维码](assets/wechat-qr.svg) |
 | 浏览器标签页图标 | [favicon.ico](favicon.ico) |
 
