@@ -19,20 +19,85 @@ body, p, h1 { margin: 0; }
   align-items: center;
 }
 
-picture {
+.gallery {
   position: absolute;
-  right: clamp(0px, 5vw, 80px);
-  top: 50%;
-  transform: translateY(-50%);
-  width: min(54vw, 66.6667svh);
-  z-index: -1;
+  inset: 0 clamp(0px, 3vw, 48px) 0 auto;
+  width: min(60%, 94svh);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
 }
 
-picture img {
+.photos {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.photos picture,
+.photos picture img {
   display: block;
   width: 100%;
-  height: auto;
-  mask-image: linear-gradient(90deg, transparent, black 16%, black 94%, transparent);
+  height: 100%;
+  min-height: 0;
+}
+
+.photos picture img {
+  object-fit: contain;
+}
+
+.gallery .slate-photo,
+.gallery:has(input[value="slate"]:checked) .holmes-photo {
+  display: none;
+}
+
+.gallery:has(input[value="slate"]:checked) .slate-photo {
+  display: block;
+}
+
+.photo-picker {
+  display: flex;
+  gap: .5rem;
+  margin: 0;
+  padding: .65rem 0;
+  border: 0;
+}
+
+.photo-picker label {
+  position: relative;
+  cursor: pointer;
+}
+
+.photo-picker input {
+  position: absolute;
+  opacity: 0;
+}
+
+.photo-picker span {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: 4px .8rem 4px 4px;
+  border: 1px solid #555;
+  border-radius: 2rem;
+  color: #ccc;
+  font-size: .8rem;
+}
+
+.photo-picker img {
+  border-radius: 50%;
+}
+
+.photo-picker input:checked + span {
+  color: white;
+  border-color: #dbbd8c;
+  background: #302c26;
+}
+
+.photo-picker input:focus-visible + span {
+  outline: 2px solid white;
+  outline-offset: 3px;
 }
 
 .identity {
@@ -106,12 +171,11 @@ h1 {
     align-content: start;
   }
 
-  picture {
+  .gallery {
     position: relative;
     inset: auto;
-    transform: none;
-    width: min(100%, 44svh);
-    margin-inline: auto;
+    width: 100%;
+    grid-template-rows: min(145vw, 60svh) auto;
   }
 
   .identity {
